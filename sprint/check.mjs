@@ -9,7 +9,7 @@ for(const demo of [true,false])for(const x of [-5,0,5]){
  assert.equal(scene.children.length,demo?3:0)
  tick(0,0,60,x,due)
  assert.equal(scene.children.length,3)
- tick(210,210,60,x,due+3500)
+ for(let d=10;d<=210;d+=10)tick(d,10,60,x,due+d*1000/60)
  assert.equal(hits.length,0)
  tick(218,8,60,x,due+3650)
  tick(500,282,60,x,due+7500)

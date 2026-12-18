@@ -16,6 +16,9 @@ function gift(color,w){
  }
  group.scale.setScalar(w);return group
 }
+function dispose(boxes,scene){
+ boxes.forEach(g=>{scene.remove(g);g.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})})
+}
 export function gate(scene,sample,celebrate,demo=false){
  let boxes,remaining,done=false,width
  return (distance,advance,speed,lateral,time=Date.now())=>{
@@ -27,11 +30,15 @@ export function gate(scene,sample,celebrate,demo=false){
  boxes=colors.map((c,i)=>{const g=gift(c,width);g.quaternion.copy(rotation);g.position.copy(position);g.translateX((i-1)*width);scene.add(g);g.updateMatrixWorld(true);return g})
  return
  }
+ // Re-arm after returning to the grid or missing the row via runoff.
+ if(Math.abs(advance)>55 || remaining-advance<-60 || remaining-advance>310 || (remaining-advance<=3.3 && Math.abs(lateral)>width*1.5+1)){
+   dispose(boxes,scene);boxes=undefined;return
+ }
  remaining-=advance
  if(remaining>3.3)return
  done=true
  const lane=lateral<-width/2?0:lateral>width/2?2:1
- boxes.forEach(g=>{scene.remove(g);g.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})})
+ dispose(boxes,scene)
  celebrate(lane,colors[lane])
  }
 }

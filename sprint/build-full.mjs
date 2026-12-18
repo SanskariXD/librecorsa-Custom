@@ -36,7 +36,16 @@ edit('src/lib/sim/CarAudio.ts',s=>s.replace("const loadId = ++this.bankLoadId;",
       if (!this.samplesLoaded) await this.loadRealSamples(ctx, this.fallbackDestination ?? this.masterGain ?? ctx.destination);
       return;
     }`))
-process.env.NEXT_PUBLIC_HOSTED_CONTENT='1'
+// Only entries supported by this static single-player build. Surface source and licence alongside credits.
+edit('src/components/menu/TitleMenu.tsx',s=>s.replace('const panelItems = items.filter',`for (let i=items.length-1; i>=0; i--) {
+    if (["multiplayer","support","request","career","challenge"].includes(items[i].id)) items.splice(i,1);
+  }
+  const panelItems = items.filter`).replace('<PoweredByLibreCorsa />',`<PoweredByLibreCorsa />
+      <a href="https://github.com/SanskariXD/librecorsa-Custom/tree/main/sprint" target="_blank" rel="noopener" className="underline">Apex Run source and asset credits</a>
+      <a href="/tracks/rwanda_official/LICENSE.md" target="_blank" rel="noopener">RISE Motordrome by Alp Yalay (LibreCorsa) · CC BY-NC-SA 4.0</a>`))
+edit('src/lib/render/ktx2.ts',s=>s.replace('return value === "off"', 'if (!value) return "off"; return value === "off"'))
+edit('src/lib/sim/lc26-audio.ts',s=>s.replace('export function prefetchSoundBank(assetDir: string): void {','export function prefetchSoundBank(assetDir: string): void { if (assetDir.startsWith("/")) return;'))
+process.env.NEXT_PUBLIC_HOSTED_CONTENT='1' 
 process.env.NEXT_PUBLIC_HOSTED_ALLOW='lc26,lc25,rwanda_official,rwanda_official_short'
 process.env.NEXT_TELEMETRY_DISABLED='1'
 execFileSync(process.execPath,['node_modules/next/dist/bin/next','build','--webpack'],{stdio:'inherit'})
