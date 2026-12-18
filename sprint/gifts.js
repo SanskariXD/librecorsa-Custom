@@ -24,7 +24,7 @@ export function gate(scene,sample,celebrate,demo=false){
  remaining=Math.max(42,Math.min(215,speed*3.6))
  const {position,rotation,road}=sample(distance+remaining)
  width=road/3
- boxes=colors.map((c,i)=>{const g=gift(c,width);g.quaternion.copy(rotation);g.position.copy(position);g.translateX((i-1)*width);scene.add(g);return g})
+ boxes=colors.map((c,i)=>{const g=gift(c,width);g.quaternion.copy(rotation);g.position.copy(position);g.translateX((i-1)*width);scene.add(g);g.updateMatrixWorld(true);return g})
  return
  }
  remaining-=advance
