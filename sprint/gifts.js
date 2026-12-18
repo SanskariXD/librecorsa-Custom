@@ -37,14 +37,14 @@ export function gate(scene,sample,celebrate,demo=false){
 }
 export function shower(lane,color){
  const canvas=document.createElement('canvas')
- canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none'
+ canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:10001;pointer-events:none'
  document.body.appendChild(canvas)
  const w=canvas.width=innerWidth,h=canvas.height=innerHeight,c=canvas.getContext('2d')
  const palette=['#'+color.toString(16).padStart(6,'0'),'#ffca29','#fff','#ff4777','#52eaff','#73faaa']
  const bits=Array.from({length:410},(_,i)=>({x:i<230?w*(.5+.26*(lane-1)):i%2?w:0,y:i<230?h*.62:h,vx:(Math.random()-.5)*w*1.25,vy:-(.55+Math.random()*1.6)*h,delay:i<230?0:.36+Math.random()*.7,r:Math.random()*6}))
  const start=performance.now()
  function draw(now){const age=(now-start)/1000;c.clearRect(0,0,w,h)
- bits.forEach((b,i)=>{const t=age-b.delay;if(t<0)return;c.setTransform(1,0,0,1,b.x+b.vx*t/(1+.6*t),b.y+b.vy*t+.76*h*t*t);c.rotate(t*7+b.r);c.fillStyle=palette[i%6];c.fillRect(-5,-3,12,7*Math.cos(t*11+b.r))})
+ bits.forEach((b,i)=>{const t=age-b.delay;if(t<0)return;c.setTransform(1,0,0,1,b.x+b.vx*t/(1+.6*t),b.y+b.vy*t+.76*h*t*t);c.rotate(t*7+b.r);c.fillStyle=palette[i<115?0:i%6];c.fillRect(-5,-3,12,7*Math.cos(t*11+b.r))})
  c.resetTransform();if(age<4.5)requestAnimationFrame(draw);else canvas.remove()}
  requestAnimationFrame(draw)
 }

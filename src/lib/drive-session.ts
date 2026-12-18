@@ -1,3 +1,4 @@
+import { birthdayGate } from "./birthday-gate";
 import { cloneHudTelemetry, createHudTelemetryCommit } from "@/lib/hud-telemetry";
 import { TelemetryStructWatch } from "@/lib/sim/telemetry-struct";
 import { StaticShadowCache } from "@/lib/render/static-shadow-cache";
@@ -2333,6 +2334,7 @@ export class DriveSession {
     resetLoadTimeline();
     markLoad("session: renderer and scene");
     const scene = new THREE.Scene();
+    const updateBirthday = birthdayGate(scene, track);
     // The scene root never moves: left to update its own matrix, it forced every object's world matrix to be
     // recomputed on every render call (static-scene.ts freezes the circuit itself)
     scene.matrixAutoUpdate = false;
@@ -9143,6 +9145,7 @@ export class DriveSession {
       const guard = mpRace && mpFrame?.phase === "racing" ? mpRace.guard : null;
       const localInPitlane = isInPitlaneAt(livePos.x, livePos.z, livePos.y);
       const pausedNow = this.snapshot.paused;
+      if (driving && !mpRace && !localInPitlane) updateBirthday(physics.sMeters, physics.vxMs, physics.lateralOffsetM);
       // Judged on the car as the frame's step left it (`afterStep`: online, the worker's state of it in the next frame)
       afterStep(() => {
         const pos = tailLater && !replaying ? physics.worldPosition : livePos;
