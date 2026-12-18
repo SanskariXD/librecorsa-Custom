@@ -1,5 +1,7 @@
 import * as T from 'three'
-export const due=Date.parse('2026-12-18T18:00:00+05:30')
+export const due=Date.parse('2026-12-18T14:30:00+05:30')
+export const evening=Date.parse('2026-12-18T18:00:00+05:30')
+const end=Date.parse('2026-12-19T00:00:00+05:30')
 const colors=[0xe8193b,0x1570fa,0x963bdd]
 function gift(color,w){
  const group=new T.Group()
@@ -20,9 +22,17 @@ function dispose(boxes,scene){
  boxes.forEach(g=>{scene.remove(g);g.traverse(m=>{m.geometry?.dispose();m.material?.dispose()})})
 }
 export function gate(scene,sample,celebrate,demo=false){
- let boxes,remaining,done=false,width
+ let boxes,remaining,done=false,width,active
  return (distance,advance,speed,lateral,time=Date.now())=>{
- if(done||(!demo&&time<due))return
+ const slot=demo?'demo':time<due||time>=end?null:time<evening?due:evening
+ if(slot!==active){
+   if(boxes)dispose(boxes,scene)
+   boxes=undefined
+   active=slot
+   done=false
+   if(slot&&!demo)try{done=sessionStorage.getItem('apex:gift:'+slot)==='hit'}catch{}
+ }
+ if(!slot||done)return
  if(!boxes){
  remaining=Math.max(42,Math.min(215,speed*3.6))
  const {position,rotation,road}=sample(distance+remaining)
@@ -37,8 +47,10 @@ export function gate(scene,sample,celebrate,demo=false){
  remaining-=advance
  if(remaining>3.3)return
  done=true
+ if(!demo)try{sessionStorage.setItem("apex:gift:"+slot,"hit")}catch{}
  const lane=lateral<-width/2?0:lateral>width/2?2:1
  dispose(boxes,scene)
+ boxes=undefined
  celebrate(lane,colors[lane])
  }
 }

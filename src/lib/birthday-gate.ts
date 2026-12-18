@@ -14,9 +14,9 @@ export function birthdayGate(scene: THREE.Scene, track: BuiltTrackData) {
     return {position:p.position, rotation, road:p.width};
   }, (lane: number, color: number) => {
     const wish = document.createElement("div");
-    wish.textContent = "Happy Birthday!";
+    wish.textContent = "happy birthday Krishna prajwal";
     wish.setAttribute("role","status");
-    wish.style.cssText = "position:fixed;inset:0 0 auto;height:41%;display:grid;place-items:center;z-index:10000;color:#fff;text-shadow:0 3px 16px #0009;font:italic 950 clamp(30px,8vw,132px)/1 Arial;letter-spacing:-.055em;text-transform:uppercase;background:linear-gradient(#080d19df,#080d19bb 63%,transparent);text-align:center;pointer-events:none";
+    wish.style.cssText = "position:fixed;inset:0 0 auto;height:41%;display:grid;place-items:center;z-index:10000;color:#fff;text-shadow:0 3px 16px #0009;font:italic 950 min(8vw,14vh,128px)/1.06 Arial;letter-spacing:-.04em;text-wrap:balance;padding-inline:7vw;background:linear-gradient(#080d19df,#080d19bb 63%,transparent);text-align:center;pointer-events:none";
     wish.animate?.([{opacity:0,transform:"translateY(-18px)"},{opacity:1,transform:"none",offset:.04},{opacity:1,offset:.92},{opacity:0}],{duration:8500,fill:"forwards"});
     document.body.append(wish);
     shower(lane,color);

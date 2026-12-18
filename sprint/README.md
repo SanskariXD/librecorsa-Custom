@@ -3,7 +3,7 @@ The Vercel build now uses the fork’s original Next.js single-player simulator,
 
 Run npm ci at the repository root, then node sprint/check.mjs, node --import tsx sprint/check-drive.mts and node sprint/build-full.mjs. Serve apex-dist with clean URLs and the headers in vercel.json. The earlier assisted Vite sprint is retained only as a separate prototype.
 
-Open /play for the timed drive and /play?demo=1 for testing. Select Drive and accelerate. The device clock arms the gate on the first active single-player driving frame at or after 18 December 2026, 18:00 IST. The demo bypasses the clock. Use ?car=lc25 for the alternate model.
+Open /play for the timed drive and /play?demo=1 for testing. Select Drive and accelerate. The device clock arms the gate on the first active single-player driving frame at or after 14:30 and 18:00 IST on 18 December 2026, once per tab per window. The second window replaces the first and ends at midnight IST. The demo bypasses the clock. Use ?car=lc25 for the alternate model.
 Scenery credits are in [credits.json](../public/tracks/rwanda_official/scenery/credits.json). Both archived layouts are included.
 
 ## Credits for this noncommercial drive

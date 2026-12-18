@@ -1,7 +1,8 @@
-import {gate,due} from './gifts.js'
+import {gate,due,evening} from './gifts.js'
 import {Scene,Vector3,Quaternion} from 'three'
 import assert from 'node:assert/strict'
-assert.equal(new Date(due).toISOString(),'2026-12-18T12:30:00.000Z')
+assert.equal(new Date(due).toISOString(),"2026-12-18T09:00:00.000Z")
+assert.equal(new Date(evening).toISOString(),'2026-12-18T12:30:00.000Z')
 for(const demo of [true,false])for(const x of [-5,0,5]){
  const scene=new Scene(), hits=[]
  const tick=gate(scene,()=>({position:new Vector3(),rotation:new Quaternion(),road:14}),i=>hits.push(i),demo)
